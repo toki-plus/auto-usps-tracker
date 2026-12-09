@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-A case study of batch shipment-status collection and reporting for cross-border e-commerce operations.
+Auto USPS Tracker is a cross-border e-commerce case study for batch USPS tracking, from importing tracking numbers to checking shipment status and exporting Excel reports.
 
 The solution combines tracking-number import, status queries, retry handling, data normalization, and Excel reporting in a desktop workflow. Its goal is to reduce repetitive record-by-record lookup and manual spreadsheet preparation.
 
