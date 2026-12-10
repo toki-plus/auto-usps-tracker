@@ -1,12 +1,27 @@
-# Auto USPS Tracker
+# Auto USPS Tracker · Turn tracking numbers into a reviewable report
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-Auto USPS Tracker is a cross-border e-commerce case study for batch USPS tracking, from importing tracking numbers to checking shipment status and exporting Excel reports.
+A logistics automation case study for cross-border sellers. Import a list of USPS tracking numbers and turn delivered, in-transit, exception, and unresolved results into one Excel workbook for operations and support teams.
 
-The solution combines tracking-number import, status queries, retry handling, data normalization, and Excel reporting in a desktop workflow. Its goal is to reduce repetitive record-by-record lookup and manual spreadsheet preparation.
+The public repository contains a sanitized case study, desktop screenshots, and a report example.
 
-> This repository is a sanitized public case study. It contains the solution description and interface examples, but not the complete implementation or any customer and order data.
+## Example workflow
+
+Start with a list of tracking numbers, validate the inputs and duplicates, and follow the query progress. Use the resulting workbook to filter exceptions and review tracking history.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./images/cover_software01.png" alt="Main interface" width="800"/>
+  <br>
+  <em>Main interface: import tracking numbers, configure parameters, and follow query progress.</em>
+</p>
+<p align="center">
+  <img src="./images/cover_software02.png" alt="Exported report" width="800"/>
+  <br>
+  <em>The exported Excel report: grouped by status, consistently formatted, ready for follow-up.</em>
+</p>
 
 ## Problem Context
 
@@ -50,19 +65,6 @@ Tracking-number file
 - PyQt5 for configuration and progress feedback
 - Retry, rate-limiting, and logging mechanisms that keep request pressure on the external service under control and make every record traceable
 
-## 📸 Screenshots
-
-<p align="center">
-  <img src="./images/cover_software01.png" alt="Main interface" width="800"/>
-  <br>
-  <em>Main interface: import tracking numbers, configure parameters, and follow query progress.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software02.png" alt="Exported report" width="800"/>
-  <br>
-  <em>The exported Excel report: grouped by status, consistently formatted, ready for follow-up.</em>
-</p>
-
 ## Project Status
 
 This repository presents a sanitized problem statement, workflow design, and interface prototype. The full implementation and runtime configuration are not public.
@@ -89,10 +91,10 @@ This repository presents a sanitized problem statement, workflow design, and int
 
 See [LICENSE](./LICENSE).
 
+## Save this project
 
-## Finance and Quantitative Projects
+Star the case study if its input, query, and exception-review workflow is useful for a reporting project.
 
-If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+## About the author
 
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
