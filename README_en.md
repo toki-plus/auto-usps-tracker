@@ -1,16 +1,24 @@
-# Auto USPS Tracker · Turn tracking numbers into a reviewable report
+# Auto USPS Tracker · Batch tracking with Excel export
 
 [简体中文](./README.md)
 
-A logistics automation case study for cross-border sellers. Import a list of USPS tracking numbers and turn delivered, in-transit, exception, and unresolved results into one Excel workbook for operations and support teams.
+Auto USPS Tracker turns a batch of USPS tracking numbers into an Excel report. Paste one tracking number per line and optionally include an internal order ID. The app queries shipments in the background, exports the latest status, details, and history, and marks shipments for which it received no result.
 
-The public repository contains a sanitized case study, desktop screenshots, and a report example.
+[Screenshots](#screenshots-and-demo) · [Walkthrough](#from-input-to-excel-export) · [Availability](#availability) · [Contact](#contact)
 
-[Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+## Background
+
+E-commerce and support teams often need to match internal order records to carrier tracking numbers. Checking USPS pages one at a time makes it difficult to review pending shipments, delivery exceptions, and unresolved lookups together. This desktop tool brings input validation, tracking, and export into one window so the team can filter the resulting spreadsheet.
+
+## Who it is for
+
+- Cross-border e-commerce operators who regularly review USPS shipment status.
+- Customer support teams who need to follow up on delivery exceptions.
+- Developers building a batch tracking workflow or an Excel report for operations.
 
 ## Example workflow
 
-Start with a list of tracking numbers, validate the inputs and duplicates, and follow the query progress. Use the resulting workbook to filter exceptions and review tracking history.
+For a batch of orders due for review today, put the internal order ID and USPS tracking number on the same line. When the report is ready, filter for exceptions and unresolved results, then check the status details and history. Use the internal ID in the report to get back to the original order.
 
 ## Screenshots and demo
 
@@ -25,71 +33,38 @@ Start with a list of tracking numbers, validate the inputs and duplicates, and f
   <em>The exported Excel report: grouped by status, consistently formatted, ready for follow-up.</em>
 </p>
 
-## Using the interface and workflow
+## From input to Excel export
 
-### Prepare a batch of tracking numbers
+### Paste and validate tracking numbers
 
-The first screenshot shows batch input, query controls, and progress. Start with tracking numbers you are authorized to check and review duplicates, blank lines, and malformed entries before querying.
-
-### Distinguish delivery states from query outcomes
-
-In transit, delivered, and delivery exception describe the shipment. An unresolved result can also come from a failed query. Keep the tracking number and result together so the team can follow up on uncertain rows.
-
-### Follow up in Excel
-
-The second screenshot shows the report. Operations staff can filter by status, review notes and tracking history, then decide which customers to contact and which records to monitor. The repository contains the sanitized case and report example.
-
-## Problem Context
-
-Cross-border e-commerce teams need to monitor large sets of shipment identifiers. In peak season a single operator may need to check hundreds or thousands of USPS packages a day: open the tracking page for each one, copy the status, paste it back into a spreadsheet. A full reconciliation can take hours, and it produces missed records, duplicates, and inconsistent formats — exceptions such as delays, failed deliveries, and unknown numbers often surface only when a customer complains.
-
-Auto USPS Tracker separates the process into input validation, controlled concurrency, failure recovery, status normalization, and report generation, turning record-by-record lookup into a single import that produces one report.
-
-## Intended Users
-
-- Cross-border e-commerce operations teams
-- Customer-service and supply-chain staff following shipment exceptions
-- Business users preparing recurring logistics reports
-
-## Solution Flow
+Paste one tracking number per line. To carry an internal ID into the report, put it before the number, separated by whitespace:
 
 ```text
-Tracking-number file
-    -> Input validation
-    -> Controlled query queue
-    -> Retry and exception handling
-    -> Status normalization
-    -> Excel report
-    -> Manual exception review
+INTERNAL_ID USPS_TRACKING_NUMBER
 ```
 
-## Capabilities
+This example shows the input format. The historical version accepts tracking numbers made of more than 15 digits. It skips invalid numbers and keeps the first associated ID for duplicates. A line with more than two fields stops the submission, so correct the line and start again.
 
-- **Batch import and validation**: import thousands of tracking numbers at once, with automatic de-duplication and format checks; invalid numbers are flagged before they enter the query queue
-- **Batch status queries at compliant request rates**: Playwright drives real browser sessions with controlled concurrency and request throttling, improving throughput while respecting the target site's terms of service — not circumventing any access controls
-- **Failure recovery**: timeouts, temporary failures, and unexpected responses are retried automatically; records that still fail are flagged explicitly in the report instead of being silently dropped
-- **Detailed status extraction**: captures not only the latest status (Delivered, In Transit, etc.) but also the full status description and complete tracking history for exception tracing
-- **Status normalization**: unifies status fields and timestamp formats, separating delivered, in-transit, exception, and unresolved records
-- **Formatted Excel reports**: exports `.xlsx` reports with colored headers, wrapped text, borders, and auto-sized columns, grouped by status and ready for filtering and follow-up
-- **Desktop progress feedback**: shows query progress, success counts, and exception counts in a PyQt5 interface, with optional HTTP proxy configuration for different network environments
+### Follow progress and exceptions
 
-## Technical Approach
+Start the query to process consecutive groups of 35 in the background. The screen shows the log and progress. A failed or empty batch can be attempted up to three times. The report marks results still missing after the query so they can be distinguished from actual USPS shipment states. Lookup depends on the USPS site being reachable and its page remaining parseable.
 
-- Python for orchestration, data processing, and report generation
-- Playwright for browser sessions and page interaction
-- Pandas and Excel tooling for normalization and reporting
-- PyQt5 for configuration and progress feedback
-- Retry, rate-limiting, and logging mechanisms that keep request pressure on the external service under control and make every record traceable
+### Open the report and follow up
 
-## Project Status
+On a normal run with results, the app creates `output/usps_tracking_results_<timestamp>.xlsx`. Open the output directory from the app. The report contains:
 
-This repository presents a sanitized problem statement, workflow design, and interface prototype. The full implementation and runtime configuration are not public.
+| Field | Purpose |
+| --- | --- |
+| Tracking number | Identify the parcel in USPS records. |
+| Custom ID | Match the shipment to an internal order or ticket if an ID was provided. |
+| Latest status and detailed status | Read the current delivery stage and any exception details. |
+| Tracking history | Review how the parcel’s status changed. |
 
-## Data and Compliance
+A manual stop or fatal error skips normal export. Use the generated spreadsheet and source USPS records to verify any result you act on.
 
-- Never commit real customer information or tracking numbers to source control, logs, or screenshots; all interface screenshots in this repository are sanitized.
-- Automated access must follow USPS terms of service and use a reasonable request rate; this solution controls request pressure through throttling and controlled concurrency, and neither includes nor encourages any circumvention of access controls.
-- Business users should review results before customer communication or operational decisions.
+## Availability
+
+This repository contains the public project write-up and sanitized screenshots. The workflow was checked against version 1.2.0 in a historical source copy. The examples show the interface and report format. Use only tracking records you are authorized to access, and verify results before sharing them with customers.
 
 ## 📂 More Projects
 
