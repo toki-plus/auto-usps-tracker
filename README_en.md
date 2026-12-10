@@ -6,6 +6,8 @@ A logistics automation case study for cross-border sellers. Import a list of USP
 
 The public repository contains a sanitized case study, desktop screenshots, and a report example.
 
+[Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+
 ## Example workflow
 
 Start with a list of tracking numbers, validate the inputs and duplicates, and follow the query progress. Use the resulting workbook to filter exceptions and review tracking history.
@@ -22,6 +24,20 @@ Start with a list of tracking numbers, validate the inputs and duplicates, and f
   <br>
   <em>The exported Excel report: grouped by status, consistently formatted, ready for follow-up.</em>
 </p>
+
+## Using the interface and workflow
+
+### Prepare a batch of tracking numbers
+
+The first screenshot shows batch input, query controls, and progress. Start with tracking numbers you are authorized to check and review duplicates, blank lines, and malformed entries before querying.
+
+### Distinguish delivery states from query outcomes
+
+In transit, delivered, and delivery exception describe the shipment. An unresolved result can also come from a failed query. Keep the tracking number and result together so the team can follow up on uncertain rows.
+
+### Follow up in Excel
+
+The second screenshot shows the report. Operations staff can filter by status, review notes and tracking history, then decide which customers to contact and which records to monitor. The repository contains the sanitized case and report example.
 
 ## Problem Context
 
@@ -87,11 +103,11 @@ This repository presents a sanitized problem statement, workflow design, and int
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Get in touch
+## Contact
 
-If the case study was useful for your logistics reports, I’d appreciate a star. I’m also interested in which fields your team relies on when following up on a delivery problem.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
 
 ## License
 
