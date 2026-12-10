@@ -87,14 +87,12 @@ Tracking-number file
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
-## License
+## 联系我
 
-See [LICENSE](./LICENSE).
+如果这个案例给你的物流报表提供了参考，欢迎点个 Star。你平时靠哪些字段跟进异常包裹？这也是我想听听的实际经验。
 
-## 收藏项目
+[我的 GitHub 主页](https://github.com/toki-plus)上有联系方式和其他项目。有合作想法也可以发邮件给我。
 
-如果这套「输入 → 查询 → 异常跟进」的设计能给你做报表的灵感，欢迎 Star 收藏。
+## 许可证
 
-## 作者主页
-
-想看我做的其他工具，或对金融市场和量化交易感兴趣，欢迎访问 [Toki 的 GitHub 主页](https://github.com/toki-plus)。
+详见仓库中的 [LICENSE](./LICENSE)。
