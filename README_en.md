@@ -1,70 +1,100 @@
-# Auto USPS Tracker · Batch tracking with Excel export
+# Auto USPS Tracker
 
-[简体中文](./README.md)
+[简体中文](./README.md) · [English](./README_en.md)
 
-Auto USPS Tracker turns a batch of USPS tracking numbers into an Excel report. Paste one tracking number per line and optionally include an internal order ID. The app queries shipments in the background, exports the latest status, details, and history, and marks shipments for which it received no result.
+Paste a list of USPS tracking numbers into a desktop window, look up current status and available history, and export **one Excel report for operational follow-up**. Each line can include an internal order ID so results are easy to reconcile with the original order list.
 
-[Screenshots](#screenshots-and-demo) · [Walkthrough](#from-input-to-excel-export) · [Availability](#availability) · [Contact](#contact)
+> This repository is a sanitized cross-border e-commerce case study. The full application and runtime configuration are private.
 
-## Background
+**Contents** · [Who it is for](#background-and-audience) · [Features](#features) · [Workflow](#workflow) · [Report fields](#excel-report) · [FAQ](#faq) · [Contact](#contact)
 
-E-commerce and support teams often need to match internal order records to carrier tracking numbers. Checking USPS pages one at a time makes it difficult to review pending shipments, delivery exceptions, and unresolved lookups together. This desktop tool brings input validation, tracking, and export into one window so the team can filter the resulting spreadsheet.
+## Background and Audience
 
-## Who it is for
+An individual tracking lookup answers where one parcel is. Operations teams also need to know which orders have updates, which returned no record, and which need follow-up. Opening a tracking page for each parcel and copying data back into an order sheet makes those handoffs tedious. Auto USPS Tracker combines validation, sequential batch lookup, tracking history, and a formatted report in one desktop run.
 
-- Cross-border e-commerce operators who regularly review USPS shipment status.
-- Customer support teams who need to follow up on delivery exceptions.
-- Developers building a batch tracking workflow or an Excel report for operations.
+| Audience | Typical task |
+| --- | --- |
+| Cross-border sellers and operations teams | Review a list of USPS shipments and match results back to the original orders |
+| Customer support and fulfillment teams | See current status and history together, and identify records that need another check |
+| Warehouse and supply chain staff | Save a point-in-time record and hand off parcels without usable results |
 
-## Example workflow
+## Highlights and Positioning
 
-For a batch of orders due for review today, put the internal order ID and USPS tracking number on the same line. When the report is ready, filter for exceptions and unresolved results, then check the status details and history. Use the internal ID in the report to get back to the original order.
+- **Preserve order references.** An optional custom ID travels with the tracking number. The export preserves the order of accepted inputs.
+- **Current status and history in one row.** The report includes the latest status, available detail, and multiline events with time, status, and location when available.
+- **Retain unresolved records.** Finished batches include rows for accepted tracking numbers that returned no usable result, so they can be checked manually.
+- **A desktop workflow for one-off reconciliation.** Go from a pasted list to a local XLSX for review or handoff.
 
-## Screenshots and demo
+| Workflow | Best suited to |
+| --- | --- |
+| [USPS official tracking](https://www.usps.com/manage/) | Checking official tracking status for a parcel or a group of parcels on the carrier's site |
+| [AfterShip Tracking CSV import](https://support.aftership.com/en/tracking/articles/15441408-understanding-aftership-tracking-s-csv-import-feature) | Importing shipments into an ongoing tracking workflow with account-based management and notifications |
+| **Auto USPS Tracker** | Reviewing an existing batch of USPS numbers and producing a local Excel report with internal IDs, history, and unresolved rows |
 
-<p align="center">
-  <img src="./images/cover_software01.png" alt="Main interface" width="800"/>
-  <br>
-  <em>Main interface: import tracking numbers, configure parameters, and follow query progress.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software02.png" alt="Exported report" width="800"/>
-  <br>
-  <em>The exported Excel report: grouped by status, consistently formatted, ready for follow-up.</em>
-</p>
+## Features
 
-## From input to Excel export
+| Area | Behavior |
+| --- | --- |
+| Plain-text input | Paste one tracking number per line, optionally preceded by a whitespace-separated internal ID |
+| Validation and deduplication | Accepts numeric tracking numbers longer than 15 digits. Skips invalid numbers, keeps the first duplicate mapping, and stops submission if a line has more than two fields |
+| Background batches | One background process queries batches of 35 sequentially. The interface displays batch progress and logs |
+| Status and history extraction | Reads current status, available details, and tracking events. Label-created records can return the label status and description |
+| Failure handling | Empty result sets or batch errors get up to three attempts. Unresolved numbers receive a failure status in the report |
+| Task controls | Start or stop a lookup, view the log, and open the report folder |
+| Formatted Excel | Tracking numbers and custom IDs, colored headers, cell borders, multiline wrapping, and content-based column widths |
 
-### Paste and validate tracking numbers
+## Workflow
 
-Paste one tracking number per line. To carry an internal ID into the report, put it before the number, separated by whitespace:
+1. **Prepare the list.** Copy tracking numbers from the order sheet. If needed, put an internal order ID before each number. Keep IDs free of spaces and preserve tracking numbers as digit strings.
+2. **Start the lookup.** Paste the list and select Start Tracking. The app validates and deduplicates the list, then starts a background worker.
+3. **Watch progress.** The log shows which batch is running and any failures. Use Stop Tracking to end the run.
+4. **Open and review.** A completed run with results writes an XLSX. Open the report folder and review failure markers and incomplete records before using the file for a handoff or customer communication.
+
+Two input forms are supported. Angle brackets indicate placeholders.
 
 ```text
-INTERNAL_ID USPS_TRACKING_NUMBER
+<USPS_TRACKING_NUMBER>
+<INTERNAL_ORDER_ID> <USPS_TRACKING_NUMBER>
 ```
 
-This example shows the input format. The historical version accepts tracking numbers made of more than 15 digits. It skips invalid numbers and keeps the first associated ID for duplicates. A line with more than two fields stops the submission, so correct the line and start again.
+## Excel Report
 
-### Follow progress and exceptions
+A completed run with results saves `output/usps_tracking_results_<timestamp>.xlsx`.
 
-Start the query to process consecutive groups of 35 in the background. The screen shows the log and progress. A failed or empty batch can be attempted up to three times. The report marks results still missing after the query so they can be distinguished from actual USPS shipment states. Lookup depends on the USPS site being reachable and its page remaining parseable.
-
-### Open the report and follow up
-
-On a normal run with results, the app creates `output/usps_tracking_results_<timestamp>.xlsx`. Open the output directory from the app. The report contains:
-
-| Field | Purpose |
+| Field | Meaning |
 | --- | --- |
-| Tracking number | Identify the parcel in USPS records. |
-| Custom ID | Match the shipment to an internal order or ticket if an ID was provided. |
-| Latest status and detailed status | Read the current delivery stage and any exception details. |
-| Tracking history | Review how the parcel’s status changed. |
+| Custom ID / number | Included when two-field input is used. Single-field rows use the tracking number as their ID |
+| Tracking number | A deduplicated input number that passed format validation |
+| Latest status | The current status parsed from USPS, or a query failure marker |
+| Status details | The additional status description when the page provides one |
+| Tracking history | Available events, one per line, with date and time, status, and location where available |
 
-A manual stop or fatal error skips normal export. Use the generated spreadsheet and source USPS records to verify any result you act on.
+## Architecture
 
-## Availability
+```text
+PyQt5 desktop window → validation and deduplication
+  → background browser process → USPS batches and page parsing
+  → status and tracking events → pandas / openpyxl → local Excel
+```
 
-This repository contains the public project write-up and sanitized screenshots. The workflow was checked against version 1.2.0 in a historical source copy. The examples show the interface and report format. Use only tracking records you are authorized to access, and verify results before sharing them with customers.
+## Screenshots
+
+<p align="center">
+  <img src="./images/cover_software01.png" alt="USPS batch tracking input and progress" width="800"/>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software02.png" alt="Example USPS Excel report" width="800"/>
+</p>
+
+## FAQ
+
+- **Why is a tracking number missing from the report?** Preflight skips invalid formats and keeps one row per duplicate. An accepted number with no usable result is flagged when the report is generated normally.
+- **Why is the tracking history empty?** USPS may show a label-created status only or display no tracking events. Page changes or access errors can also affect available data.
+- **Will stopping the run export partial results?** Stopping terminates the background process. Standard export happens when a run completes normally and returns results.
+- **Does the report keep updating?** Each run produces a point-in-time snapshot. Start a new lookup to refresh the status.
+
+Automated queries should follow USPS service terms and permitted access methods. Redact real tracking numbers, internal order IDs, and customer details before sharing issues, logs, or screenshots.
 
 ## 📂 More Projects
 
@@ -78,12 +108,14 @@ This repository contains the public project write-up and sanitized screenshots. 
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Contact
-
-If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
-
-If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
-
 ## License
 
-See [LICENSE](./LICENSE).
+The public repository uses the MIT License. See [LICENSE](https://github.com/toki-plus/auto-usps-tracker/blob/main/LICENSE) for the terms.
+
+## Contact
+
+- Email · [toki.lai@outlook.com](mailto:toki.lai@outlook.com)
+- GitHub · [@toki-plus](https://github.com/toki-plus)
+- WeChat · Scan the code and include the project name and the reason for reaching out.
+
+<img src="https://raw.githubusercontent.com/toki-plus/ai-ttv-workflow/main/assets/images/wechat.png" alt="Toki’s WeChat contact QR code" width="180"/>
